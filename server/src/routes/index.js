@@ -1,0 +1,24 @@
+import { Router } from 'express';
+import auth from './auth.routes.js';
+import users from './user.routes.js';
+import settings from './settings.routes.js';
+import students from './student.routes.js';
+import fees from './fees.routes.js';
+import academics from './academics.routes.js';
+import activities from './activity.routes.js';
+import dashboard from './dashboard.routes.js';
+import promotion from './promotion.routes.js';
+import audit from './audit.routes.js';
+
+const router = Router();
+router.use('/auth', auth);
+router.use('/users', users);
+router.use('/settings', settings);
+router.use('/students', students);
+router.use('/fees', fees);
+router.use('/academics', academics);
+router.use('/activities', activities);
+router.use('/dashboard', dashboard);
+router.use('/promotion', promotion);
+router.use('/audit', audit);
+export default router;
