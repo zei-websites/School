@@ -8,6 +8,7 @@ import Button from '../../components/ui/Button.jsx';
 import { Empty } from '../../components/ui/State.jsx';
 import LinesChart from '../../components/charts/LinesChart.jsx';
 import BarsChart from '../../components/charts/BarsChart.jsx';
+import AttendanceCard from './AttendanceCard.jsx';
 
 export default function AcademicTab({ data, reload }) {
   const toast = useToast();
@@ -45,6 +46,7 @@ export default function AcademicTab({ data, reload }) {
           <BarsChart small data={ac.yearWise} xKey="year" bars={[{ key: 'percentage', name: 'Overall %' }]} highlightMax />
         )}
       </Card>
+      <AttendanceCard enrollmentId={data.basic.enrollmentId} />
       <Card title="Class teacher remark">
         <div className="field"><textarea value={remark} onChange={(e) => setRemark(e.target.value)} disabled={locked} placeholder="Write a remark for the report card" maxLength={500} /></div>
         <div style={{ marginTop: '0.75rem' }}><Button size="sm" onClick={saveRemark} disabled={busy || locked || remark === (ac.remark || '')}>Save remark</Button></div>
