@@ -16,6 +16,7 @@ import Promotion from './pages/Promotion.jsx';
 import Settings from './pages/Settings.jsx';
 import Users from './pages/Users.jsx';
 import AuditLog from './pages/AuditLog.jsx';
+import Attendance from './pages/Attendance.jsx';
 
 const only = (roles, el) => <RequireRole roles={roles}>{el}</RequireRole>;
 
@@ -29,6 +30,7 @@ export default function App() {
         <Route path="students/:id" element={<StudentProfile />} />
         <Route path="daybook" element={only([R.DEAN, R.ACCOUNTS], <DayBook />)} />
         <Route path="defaulters" element={only([R.DEAN, R.ACCOUNTS], <Defaulters />)} />
+        <Route path="attendance" element={only([R.DEAN, R.CLASS_TEACHER], <Attendance />)} />
         <Route path="marks" element={only([R.DEAN, R.CLASS_TEACHER], <MarksEntry />)} />
         <Route path="results" element={only([R.DEAN, R.CLASS_TEACHER], <Results />)} />
         <Route path="report-card/:enrollmentId" element={only([R.DEAN, R.CLASS_TEACHER], <ReportCard />)} />
