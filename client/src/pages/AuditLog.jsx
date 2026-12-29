@@ -22,7 +22,7 @@ export default function AuditLog() {
       <PageHeader title="Audit log" subtitle="Who changed what and when. Covers fees, marks and promotion." />
       <Card flush>
         <div className="filters" style={{ padding: '1.25rem 1.25rem 0' }}>
-          <Field label="Area"><select value={f.entity} onChange={set('entity')}><option value="">All</option><option value="FEES">Fees</option><option value="MARKS">Marks</option><option value="PROMOTION">Promotion</option></select></Field>
+          <Field label="Area"><select value={f.entity} onChange={set('entity')}><option value="">All</option><option value="FEES">Fees</option><option value="MARKS">Marks</option><option value="ATTENDANCE">Attendance</option><option value="PROMOTION">Promotion</option></select></Field>
           <Field label="From"><input type="date" value={f.from} onChange={set('from')} /></Field>
           <Field label="To"><input type="date" value={f.to} onChange={set('to')} /></Field>
         </div>
@@ -40,7 +40,7 @@ export default function AuditLog() {
                         <td><Badge>{label(a.action)}</Badge></td>
                         <td><code className="muted">{short(a.before)}</code></td>
                         <td><code>{short(a.after)}</code></td>
-                        <td className="small">{a.reason}{a.meta && <div className="muted">{[a.meta.student, a.meta.subject, a.meta.exam].filter(Boolean).join(' · ')}</div>}</td>
+                        <td className="small">{a.reason}{a.meta && <div className="muted">{[a.meta.student, a.meta.subject, a.meta.exam, a.meta.date].filter(Boolean).join(' · ')}</div>}</td>
                       </tr>
                     ))}
                   </tbody>
