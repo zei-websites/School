@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { GraduationCap, PenLine, Trophy, Medal } from 'lucide-react';
+import { GraduationCap, PenLine, Trophy, Medal, CalendarCheck } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext.jsx';
 import { useMeta } from '../../context/MetaContext.jsx';
 import { ROLES } from '../../config/constants.js';
@@ -14,7 +14,7 @@ export default function TeacherHome() {
   const { data: assignments } = useApi('/settings/assignments', { year: activeYear?._id }, { enabled: isClassTeacher && !!activeYear });
   const mine = (assignments || []).filter((a) => a.teacher?._id === user.id);
   const links = isClassTeacher
-    ? [['/students', 'My students', GraduationCap], ['/marks', 'Enter marks', PenLine], ['/results', 'Results & Top 5', Trophy]]
+    ? [['/students', 'My students', GraduationCap], ['/attendance', 'Mark attendance', CalendarCheck], ['/marks', 'Enter marks', PenLine], ['/results', 'Results & Top 5', Trophy]]
     : [['/students', 'Find a student', GraduationCap], ['/activities', 'Extra-curricular entries', Medal]];
   return (
     <>
