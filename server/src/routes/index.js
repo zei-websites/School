@@ -9,6 +9,7 @@ import activities from './activity.routes.js';
 import dashboard from './dashboard.routes.js';
 import promotion from './promotion.routes.js';
 import audit from './audit.routes.js';
+import attendance from './attendance.routes.js';
 
 const router = Router();
 router.use('/auth', auth);
@@ -21,4 +22,5 @@ router.use('/activities', activities);
 router.use('/dashboard', dashboard);
 router.use('/promotion', promotion);
 router.use('/audit', audit);
+router.use('/attendance', attendance);
 export default router;
