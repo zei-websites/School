@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { ROLE_LIST, EXAM_TYPES, PAYMENT_MODES, LEVELS, ACTIVITY_CATEGORIES } from '../utils/constants.js';
+import { ROLE_LIST, EXAM_TYPES, PAYMENT_MODES, LEVELS, ACTIVITY_CATEGORIES, ATTENDANCE_STATUS } from '../utils/constants.js';
 
 export const oid = z.string().regex(/^[a-f\d]{24}$/i, 'Invalid id');
 const optStr = z.string().trim().optional();
@@ -132,6 +132,17 @@ export const saveMarksSchema = z.object({
   entries: z.array(z.object({ enrollmentId: oid, marks: z.number().min(0).nullable() })).min(1),
 });
 export const remarkSchema = z.object({ remark: z.string().trim().max(500) });
+
+// ---------- attendance ----------
+export const saveAttendanceSchema = z.object({
+  classId: oid,
+  section: z.string().min(1),
+  date: z
+    .string()
+    .regex(/^\d{4}-\d{2}-\d{2}$/, 'Date must be YYYY-MM-DD')
+    .refine((d) => !Number.isNaN(Date.parse(d)) && new Date(d).toISOString().startsWith(d), 'Invalid date'),
+  entries: z.array(z.object({ enrollmentId: oid, status: z.enum(ATTENDANCE_STATUS) })).min(1),
+});
 
 // ---------- activities ----------
 export const activitySchema = z.object({
